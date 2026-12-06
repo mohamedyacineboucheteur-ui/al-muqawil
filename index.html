@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المقاول | بوابة الأعمال والخدمات في الجزائر</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 { font-size: 1.3rem; color: var(--primary); }
+    header span { font-size: 0.8rem; color: var(--muted); }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, 1fr); } }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .tab-btn.active { background: var(--primary); color: #052e16; border-color: var(--primary); }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #052e16;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+    button.action-btn:hover { background: var(--primary-hover); }
+    .rate-box { display: flex; justify-content: space-between; padding: 10px; background: #0f172a; border-radius: 8px; margin-bottom: 8px; }
+    .badge { background: rgba(16, 185, 129, 0.15); color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
+    .list-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .list-item:last-child { border-bottom: none; }
+    a.ext-link { color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>💼 المقاول DZ</h1>
+    <span>منصة الأعمال والخدمات للمقاولين في الجزائر</span>
+  </div>
+  <span class="badge" id="statusBadge">متصل</span>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('fx', this)">💱 الصرف</button>
+    <button class="tab-btn" onclick="showTab('flights', this)">✈️ الطيران</button>
+    <button class="tab-btn" onclick="showTab('hotels', this)">🏨 الفنادق</button>
+    <button class="tab-btn" onclick="showTab('news', this)">📰 الاقتصاد</button>
+    <button class="tab-btn" onclick="showTab('jobs', this)">👔 التوظيف</button>
+    <button class="tab-btn" onclick="showTab('social', this)">📱 التواصل</button>
+  </div>
+
+  <!-- 1. أسعار الصرف -->
+  <div id="fx" class="section active">
+    <div class="card">
+      <h2>أسعار الصرف اليوم (مرجعي)</h2>
+      <div class="rate-box"><span>🇪🇺 الأورو (EUR) — البنك / الموازي</span><strong>145.50 دج / 248.00 دج</strong></div>
+      <div class="rate-box"><span>🇺🇸 الدولار (USD) — البنك / الموازي</span><strong>134.20 دج / 228.00 دج</strong></div>
+      <div class="rate-box"><span>🇬🇧 الجنيه (GBP) — البنك / الموازي</span><strong>170.80 دج / 285.00 دج</strong></div>
+    </div>
+    <div class="card">
+      <h2>حاسبة التحويل السريعة</h2>
+      <div class="grid-2">
+        <input type="number" id="fxAmount" placeholder="أدخل المبلغ..." value="100" oninput="calcFX()" />
+        <select id="fxRate" onchange="calcFX()">
+          <option value="248">EUR إلى DZD (سوق موازي - 248)</option>
+          <option value="145.5">EUR إلى DZD (بنك الجزائر - 145.5)</option>
+          <option value="228">USD إلى DZD (سوق موازي - 228)</option>
+          <option value="134.2">USD إلى DZD (بنك الجزائر - 134.2)</option>
+        </select>
+      </div>
+      <div class="rate-box"><span>النتيجة بالدينار الجزائري:</span><strong id="fxResult">24,800.00 دج</strong></div>
+    </div>
+  </div>
+
+  <!-- 2. حجز الطائرات -->
+  <div id="flights" class="section">
+    <div class="card">
+      <h2>حجز الرحلات الجوية (الجزائر والدولي)</h2>
+      <div class="grid-2">
+        <input type="text" id="flightFrom" placeholder="مطار المغادرة (مثلاً: ORN - وهران)" value="ORN - وهران" />
+        <input type="text" id="flightTo" placeholder="الوجهة (مثلاً: ALG - الجزائر / PAR - باريس)" />
+      </div>
+      <input type="date" id="flightDate" />
+      <div class="grid-2">
+        <button class="action-btn" onclick="window.open('https://www.airalgerie.dz', '_blank')">الخطوط الجوية الجزائرية ✈️</button>
+        <button class="action-btn" style="background:#38bdf8;" onclick="window.open('https://www.tassiliairlines.dz', '_blank')">طيران الطاسيلي 🛫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. دليل الفنادق حسب المنطقة الجغرافية -->
+  <div id="hotels" class="section">
+    <div class="card">
+      <h2>دليل الفنادق حسب الولاية</h2>
+      <select id="regionFilter" onchange="filterHotels()">
+        <option value="all">كل الولايات والمناطق</option>
+        <option value="وهران">وهران والغرب الجزائري</option>
+        <option value="الجزائر العاصمة">الجزائر العاصمة والوسط</option>
+        <option value="قسنطينة">قسنطينة والشرق الجزائري</option>
+        <option value="ورقلة">ورقلة والجنوب</option>
+      </select>
+      <div id="hotelsList"></div>
+    </div>
+  </div>
+
+  <!-- 4. الجريدة الاقتصادية للجزائر -->
+  <div id="news" class="section">
+    <div class="card">
+      <h2>الجريدة الاقتصادية والمستجدات القانونية</h2>
+      <div class="list-item">
+        <strong>قانون الاستثمار والمقاول الذاتي</strong>
+        <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">متابعة الامتيازات الجبائية وتسهيلات الوكالة الجزائرية لترقية الاستثمار (AAPI) ووكالة NESDA.</p>
+        <a class="ext-link" href="https://www.joradp.dz" target="_blank">تصفح الجريدة الرسمية (JORADP) ↗</a>
+      </div>
+      <div class="list-item">
+        <strong>بوابة المقاول الذاتي (ANAE)</strong>
+        <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">التسجيل وتجديد البطاقة والأنشطة المؤهلة للنظام الضريبي المبسط (IFU 0.5%).</p>
+        <a class="ext-link" href="https://www.anae.dz" target="_blank">زيارة منصة المقاول الذاتي ↗</a>
+      </div>
+      <div class="list-item">
+        <strong>المناقصات والصفقات العمومية (BOMOP)</strong>
+        <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">متابعة إعلانات طلبات العروض الوطنية للمؤسسات المصغرة والمقاولين.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. طلبات العمل والتوظيف -->
+  <div id="jobs" class="section">
+    <div class="card">
+      <h2>نشر عرض عمل أو طلب توظيف</h2>
+      <input type="text" id="jobTitle" placeholder="المسمى الوظيفي (مثلاً: تقني صيانة / محاسب / سائق)" />
+      <input type="text" id="jobWilaya" placeholder="الولاية (مثلاً: وهران)" />
+      <input type="text" id="jobContact" placeholder="رقم الهاتف أو البريد للتواصل" />
+      <button class="action-btn" onclick="addJob()">نشر الإعلان محلياً</button>
+    </div>
+    <div class="card">
+      <h2>الإعلانات المنشورة</h2>
+      <div id="jobsList"></div>
+    </div>
+  </div>
+
+  <!-- 6. واجهة إدارة صفحات التواصل الاجتماعي -->
+  <div id="social" class="section">
+    <div class="card">
+      <h2>إدارة صفحات التواصل الاجتماعي والمسودات</h2>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <button class="action-btn" style="background:#1877f2; color:#fff;" onclick="window.open('https://business.facebook.com', '_blank')">Meta Business Suite (فيسبوك/إنستغرام)</button>
+        <button class="action-btn" style="background:#229ed9; color:#fff;" onclick="window.open('https://web.telegram.org', '_blank')">إدارة قنوات تيليغرام</button>
+      </div>
+      <textarea id="postDraft" rows="3" placeholder="اكتب مسودة منشور ترويجي أو إعلان لحفظه والنسخ السريع..."></textarea>
+      <button class="action-btn" onclick="saveDraft()">حفظ المسودة في التطبيق</button>
+      <div id="draftsList" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function calcFX() {
+    const amount = parseFloat(document.getElementById('fxAmount').value) || 0;
+    const rate = parseFloat(document.getElementById('fxRate').value) || 0;
+    document.getElementById('fxResult').textContent = (amount * rate).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' دج';
+  }
+
+  const hotelsData = [
+    { name: 'فندق رويال وهران (Royal Hotel Oran)', wilaya: 'وهران', area: 'وسط المدينة - وهران', stars: '5 نجوم' },
+    { name: 'فندق الميريديان (Le Méridien Oran)', wilaya: 'وهران', area: 'حي الصديقية - وهران', stars: '5 نجوم' },
+    { name: 'فندق سوفيتيل الجزائر (Sofitel Algiers)', wilaya: 'الجزائر العاصمة', area: 'الحامة - العاصمة', stars: '5 نجوم' },
+    { name: 'فندق ماريوت قسنطينة (Constantine Marriott)', wilaya: 'قسنطينة', area: 'قسنطينة', stars: '5 نجوم' },
+    { name: 'فندق الطاسيلي ورقلة', wilaya: 'ورقلة', area: 'وسط مدينة ورقلة', stars: '4 نجوم' }
+  ];
+
+  function filterHotels() {
+    const region = document.getElementById('regionFilter').value;
+    const filtered = region === 'all' ? hotelsData : hotelsData.filter(h => h.wilaya === region);
+    document.getElementById('hotelsList').innerHTML = filtered.map(h => `
+      <div class="list-item">
+        <strong>${h.name}</strong> <span class="badge">${h.stars}</span>
+        <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">📍 ${h.area}</p>
+        <a class="ext-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.wilaya)}" target="_blank">عرض الموقع على الخريطة ↗</a>
+      </div>
+    `).join('');
+  }
+
+  function addJob() {
+    const title = document.getElementById('jobTitle').value.trim();
+    const wilaya = document.getElementById('jobWilaya').value.trim();
+    const contact = document.getElementById('jobContact').value.trim();
+    if (!title || !wilaya) return;
+    const jobs = JSON.parse(localStorage.getItem('muqawil_jobs') || '[]');
+    jobs.unshift({ title, wilaya, contact, date: new Date().toLocaleDateString('ar-DZ') });
+    localStorage.setItem('muqawil_jobs', JSON.stringify(jobs));
+    document.getElementById('jobTitle').value = '';
+    document.getElementById('jobWilaya').value = '';
+    document.getElementById('jobContact').value = '';
+    renderJobs();
+  }
+
+  function renderJobs() {
+    const jobs = JSON.parse(localStorage.getItem('muqawil_jobs') || '[]');
+    document.getElementById('jobsList').innerHTML = jobs.length ? jobs.map(j => `
+      <div class="list-item">
+        <strong>${j.title}</strong> — <span class="badge">${j.wilaya}</span>
+        <p style="color:var(--muted); font-size:0.85rem;">📞 ${j.contact || 'غير محدد'} | 📅 ${j.date}</p>
+      </div>
+    `).join('') : '<p style="color:var(--muted); font-size:0.85rem;">لا توجد إعلانات مضافة بعد.</p>';
+  }
+
+  function saveDraft() {
+    const text = document.getElementById('postDraft').value.trim();
+    if (!text) return;
+    const drafts = JSON.parse(localStorage.getItem('muqawil_drafts') || '[]');
+    drafts.unshift(text);
+    localStorage.setItem('muqawil_drafts', JSON.stringify(drafts));
+    document.getElementById('postDraft').value = '';
+    renderDrafts();
+  }
+
+  function renderDrafts() {
+    const drafts = JSON.parse(localStorage.getItem('muqawil_drafts') || '[]');
+    document.getElementById('draftsList').innerHTML = drafts.map((d, i) => `
+      <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:0.85rem;">${d}</span>
+        <button class="tab-btn" style="width:auto; padding:4px 10px;" onclick="navigator.clipboard.writeText(\`${d.replace(/`/g, '')}\`)">نسخ</button>
+      </div>
+    `).join('');
+  }
+
+  filterHotels();
+  renderJobs();
+  renderDrafts();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
