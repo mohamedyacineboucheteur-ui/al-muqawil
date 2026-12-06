@@ -15,6 +15,9 @@
       --primary-hover: #059669;
       --accent: #38bdf8;
       --whatsapp: #25d366;
+      --yassir: #7c3aed;
+      --indrive: #84cc16;
+      --atm: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -36,19 +39,19 @@
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 20px;
     }
-    @media (min-width: 640px) { .tabs { grid-template-columns: repeat(6, 1fr); } }
+    @media (min-width: 640px) { .tabs { grid-template-columns: repeat(8, 1fr); } }
     .tab-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       transition: 0.2s;
       text-align: center;
@@ -109,6 +112,8 @@
 <div class="container">
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('fx', this)">💱 الصرف</button>
+    <button class="tab-btn" onclick="showTab('atm', this)">🏧 الصراف الآلي</button>
+    <button class="tab-btn" onclick="showTab('rides', this)">🚕 النقل</button>
     <button class="tab-btn" onclick="showTab('flights', this)">✈️ الطيران</button>
     <button class="tab-btn" onclick="showTab('hotels', this)">🏨 الفنادق</button>
     <button class="tab-btn" onclick="showTab('news', this)">📰 الاقتصاد</button>
@@ -125,7 +130,7 @@
       <p style="color:var(--muted); font-size:0.82rem; margin-bottom:10px;">
         للاطلاع على النشرات والبيانات الرسمية الصادرة عن بنك الجزائر مباشرة:
       </p>
-      <a class="ext-link" href="https://www.bank-of-algeria.dz" target="_blank">الموقع الرسمي لبنك الجزائر (Bank of Algeria) ↗</a>
+      <a class="ext-link" href="https://www.bank-of-algeria.dz" target="_blank" rel="noopener noreferrer">الموقع الرسمي لبنك الجزائر (Bank of Algeria) ↗</a>
     </div>
 
     <div class="card">
@@ -161,7 +166,101 @@
     </div>
   </div>
 
-  <!-- 2. حجز الطيران عبر المواقع الآمنة -->
+  <!-- 2. أماكن الصراف الآلي في كل ولاية -->
+  <div id="atm" class="section">
+    <div class="card">
+      <h2>البحث عن الصراف الآلي (GAB / ATM) في كل ولاية</h2>
+      <div class="grid-2">
+        <div>
+          <label>اختر الولاية (1 إلى 58)</label>
+          <select id="atmWilayaSelect"></select>
+        </div>
+        <div>
+          <label>نوع البنك أو الشبكة</label>
+          <select id="atmBankSelect">
+            <option value="صراف آلي GAB ATM">جميع البنوك وبريد الجزائر</option>
+            <option value="بريد الجزائر GAB Algérie Poste">بريد الجزائر (Algérie Poste - الذهبية)</option>
+            <option value="القرض الشعبي الجزائري CPA ATM">القرض الشعبي الجزائري (CPA)</option>
+            <option value="البنك الوطني الجزائري BNA ATM">البنك الوطني الجزائري (BNA)</option>
+            <option value="بنك التنمية المحلية BDL ATM">بنك التنمية المحلية (BDL)</option>
+            <option value="البنك الخارجي الجزائري BEA ATM">البنك الخارجي الجزائري (BEA)</option>
+            <option value="بنك الفلاحة والتنمية الريفية BADR ATM">بنك الفلاحة والتنمية الريفية (BADR)</option>
+            <option value="بنك الخليج الجزائر AGB ATM">بنك الخليج الجزائر (AGB)</option>
+            <option value="بنك البركة الجزائري Al Baraka ATM">بنك البركة الجزائري (Al Baraka)</option>
+            <option value="بنك السلام الجزائر Al Salam Bank ATM">بنك السلام الجزائر (Al Salam)</option>
+            <option value="سوسيتي جنرال الجزائر Société Générale ATM">سوسيتي جنرال الجزائر (SGA)</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" id="atmDistrict" placeholder="البلدية أو الحي (اختياري، مثال: بئر الجير / وسط المدينة)" />
+      <div class="grid-2">
+        <button class="action-btn" style="background:var(--atm); color:#052e16;" onclick="searchATMByWilaya()">عرض الصرافات على الخريطة 🗺️</button>
+        <button class="action-btn" style="background:#38bdf8;" onclick="searchNearestATM()">أقرب صراف آلي لموقعي الآن 📍</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>إضافة صراف آلي موثوق إلى قائمتك</h2>
+      <div class="grid-2">
+        <input type="text" id="customAtmWilaya" placeholder="الولاية (مثال: 31 - وهران)" />
+        <input type="text" id="customAtmBank" placeholder="البنك (مثال: بريد الجزائر / CPA)" />
+      </div>
+      <input type="text" id="customAtmLocation" placeholder="الموقع الدقيق (مثال: القباضة الرئيسية / حي العقيد لطفي)" />
+      <button class="action-btn" onclick="addCustomATM()">حفظ الصراف في الدليل</button>
+      <div id="customAtmList" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 3. النقل والتوصيل: Yassir & inDrive -->
+  <div id="rides" class="section">
+    <div class="card">
+      <h2>طلب سيارة أو توصيل (Yassir & inDrive)</h2>
+      <div class="grid-2">
+        <div>
+          <label>نقطة الانطلاق</label>
+          <input type="text" id="rideFrom" placeholder="مثال: المرسى الكبير - وهران" />
+        </div>
+        <div>
+          <label>الوجهة</label>
+          <input type="text" id="rideTo" placeholder="مثال: وسط مدينة وهران / المطار" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>المسافة التقديرية (كم) لحساب السعر المقترح</label>
+          <input type="number" id="rideKm" placeholder="مثال: 10" value="10" oninput="calcRidePrice()" />
+        </div>
+        <div>
+          <label>نوع الخدمة</label>
+          <select id="rideType" onchange="calcRidePrice()">
+            <option value="city">تنقل داخل المدينة</option>
+            <option value="delivery">توصيل طرد / مستندات</option>
+            <option value="intercity">سفر بين الولايات (inDrive)</option>
+          </select>
+        </div>
+      </div>
+      <div class="rate-box">
+        <span>التسعيرة التقديرية المقترحة للتفاوض:</span>
+        <strong id="rideEstimate">550 دج — 700 دج</strong>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="action-btn" style="background:var(--yassir); color:#fff;" onclick="launchRideApp('yassir')">فتح تطبيق Yassir 🟣</button>
+        <button class="action-btn" style="background:var(--indrive); color:#052e16;" onclick="launchRideApp('indrive')">فتح تطبيق inDrive 🟢</button>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="action-btn" style="background:#334155; color:#fff;" onclick="openMapsRoute()">معاينة المسار على الخريطة 🗺️</button>
+        <button class="action-btn" style="background:#0f172a; color:var(--accent); border:1px solid var(--border);" onclick="saveFavoriteRoute()">حفظ المسار للوصول السريع ⭐</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>المسارات المحفوظة</h2>
+      <div id="savedRoutesList"></div>
+    </div>
+  </div>
+
+  <!-- 4. حجز الطيران عبر المواقع الآمنة -->
   <div id="flights" class="section">
     <div class="card">
       <h2>حجز الرحلات الجوية عبر المواقع الرسمية الآمنة</h2>
@@ -187,7 +286,7 @@
     </div>
   </div>
 
-  <!-- 3. دليل الفنادق حسب المنطقة الجغرافية -->
+  <!-- 5. دليل الفنادق حسب المنطقة الجغرافية -->
   <div id="hotels" class="section">
     <div class="card">
       <h2>دليل الفنادق حسب المنطقة الجغرافية</h2>
@@ -204,36 +303,36 @@
     </div>
   </div>
 
-  <!-- 4. الجريدة الاقتصادية للجزائر -->
+  <!-- 6. الجريدة الاقتصادية للجزائر -->
   <div id="news" class="section">
     <div class="card">
       <h2>الجريدة الاقتصادية والمستجدات القانونية</h2>
       <div class="list-item">
         <strong>الجريدة الرسمية للجمهورية الجزائرية (JORADP)</strong>
         <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">متابعة القوانين والمراسيم التنفيذية والقرارات الاقتصادية الرسمية.</p>
-        <a class="ext-link" href="https://www.joradp.dz" target="_blank">تصفح الجريدة الرسمية ↗</a>
+        <a class="ext-link" href="https://www.joradp.dz" target="_blank" rel="noopener noreferrer">تصفح الجريدة الرسمية ↗</a>
       </div>
       <div class="list-item">
         <strong>بوابة المقاول الذاتي (ANAE)</strong>
         <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">خدمات بطاقة المقاول الذاتي والأنشطة المؤهلة والتحديثات التنظيمية.</p>
-        <a class="ext-link" href="https://www.anae.dz" target="_blank">زيارة منصة المقاول الذاتي ↗</a>
+        <a class="ext-link" href="https://www.anae.dz" target="_blank" rel="noopener noreferrer">زيارة منصة المقاول الذاتي ↗</a>
       </div>
       <div class="list-item">
         <strong>الوكالة الجزائرية لترقية الاستثمار (AAPI)</strong>
         <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">إرشادات الاستثمار، الشباك الوحيد، والتحفيزات الموجهة للمستثمرين.</p>
-        <a class="ext-link" href="https://aapi.dz" target="_blank">زيارة موقع AAPI ↗</a>
+        <a class="ext-link" href="https://aapi.dz" target="_blank" rel="noopener noreferrer">زيارة موقع AAPI ↗</a>
       </div>
     </div>
   </div>
 
-  <!-- 5. التوظيف وربطه بالوكالة الوطنية للتشغيل -->
+  <!-- 7. التوظيف وربطه بالوكالة الوطنية للتشغيل -->
   <div id="jobs" class="section">
     <div class="card">
       <h2>الوكالة الوطنية للتشغيل (ANEM)</h2>
       <p style="color:var(--muted); font-size:0.85rem; margin-bottom:10px;">
         للاطلاع على عروض العمل الرسمية، التسجيل، ومتابعة خدمات التشغيل عبر الوكالة الوطنية للتشغيل:
       </p>
-      <a class="ext-link" href="https://www.anem.dz" target="_blank">الانتقال إلى موقع الوكالة الوطنية للتشغيل (ANEM) ↗</a>
+      <a class="ext-link" href="https://www.anem.dz" target="_blank" rel="noopener noreferrer">الانتقال إلى موقع الوكالة الوطنية للتشغيل (ANEM) ↗</a>
     </div>
 
     <div class="card">
@@ -250,13 +349,13 @@
     </div>
   </div>
 
-  <!-- 6. واجهة إدارة صفحات التواصل الاجتماعي + واتساب -->
+  <!-- 8. واجهة إدارة صفحات التواصل الاجتماعي + واتساب -->
   <div id="social" class="section">
     <div class="card">
       <h2>إدارة التواصل الاجتماعي والواتساب</h2>
       <div class="grid-2" style="margin-bottom:14px;">
         <button class="action-btn" style="background:var(--whatsapp); color:#052e16;" onclick="openWhatsApp()">إرسال / مشاركة عبر واتساب 💬</button>
-        <button class="action-btn" style="background:#1877f2; color:#fff;" onclick="window.open('https://business.facebook.com', '_blank')">Meta Business Suite (فيسبوك/إنستغرام)</button>
+        <button class="action-btn" style="background:#1877f2; color:#fff;" onclick="window.open('https://business.facebook.com', '_blank', 'noopener,noreferrer')">Meta Business Suite (فيسبوك/إنستغرام)</button>
       </div>
 
       <label>رقم واتساب مستهدف (اختياري مع رمز الدولة، مثال: 213658900112)</label>
@@ -333,6 +432,131 @@
     document.getElementById('fxResult').textContent = (amount * rate).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' دج';
   }
 
+  // قسم الصراف الآلي (58 ولاية)
+  const wilayas58 = [
+    "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة", "06 - بجاية", "07 - بسكرة", "08 - بشار",
+    "09 - البليدة", "10 - البويرة", "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو", "16 - الجزائر العاصمة",
+    "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة", "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة",
+    "25 - قسنطينة", "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة", "31 - وهران", "32 - البيض",
+    "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس", "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+    "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة", "46 - عين تموشنت", "47 - غرداية", "48 - غليزان",
+    "49 - تيميمون", "50 - برج باجي مختار", "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت", "56 - جانت",
+    "57 - المغير", "58 - المنيعة"
+  ];
+
+  function initWilayas() {
+    const sel = document.getElementById('atmWilayaSelect');
+    sel.innerHTML = wilayas58.map(w => `<option value="${w.split(' - ')[1]}" ${w.startsWith('31') ? 'selected' : ''}>${w}</option>`).join('');
+  }
+
+  function searchATMByWilaya() {
+    const wilaya = document.getElementById('atmWilayaSelect').value;
+    const bank = document.getElementById('atmBankSelect').value;
+    const district = document.getElementById('atmDistrict').value.trim();
+    const query = `${bank} ${district ? district + ' ' : ''}${wilaya} الجزائر`;
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, '_blank', 'noopener,noreferrer');
+  }
+
+  function searchNearestATM() {
+    const bank = document.getElementById('atmBankSelect').value;
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bank + ' بالقرب مني')}`, '_blank', 'noopener,noreferrer');
+  }
+
+  const defaultATMs = [
+    { wilaya: '31 - وهران', bank: 'بريد الجزائر (Algérie Poste)', location: 'القباضة الرئيسية - وسط مدينة وهران' },
+    { wilaya: '31 - وهران', bank: 'القرض الشعبي الجزائري (CPA)', location: 'شارع العقيد لطفي - بئر الجير وهران' },
+    { wilaya: '16 - الجزائر العاصمة', bank: 'بريد الجزائر / BNA', location: 'البريد المركزي - الجزائر الوسطى' }
+  ];
+
+  function getCustomATMs() {
+    const saved = localStorage.getItem('muqawil_atms');
+    if (!saved) {
+      localStorage.setItem('muqawil_atms', JSON.stringify(defaultATMs));
+      return defaultATMs;
+    }
+    return JSON.parse(saved);
+  }
+
+  function addCustomATM() {
+    const wilaya = document.getElementById('customAtmWilaya').value.trim();
+    const bank = document.getElementById('customAtmBank').value.trim();
+    const location = document.getElementById('customAtmLocation').value.trim();
+    if (!wilaya || !location) return;
+    const list = getCustomATMs();
+    list.unshift({ wilaya, bank: bank || 'صراف آلي', location });
+    localStorage.setItem('muqawil_atms', JSON.stringify(list));
+    document.getElementById('customAtmWilaya').value = '';
+    document.getElementById('customAtmBank').value = '';
+    document.getElementById('customAtmLocation').value = '';
+    renderCustomATMs();
+  }
+
+  function renderCustomATMs() {
+    const list = getCustomATMs();
+    document.getElementById('customAtmList').innerHTML = list.map(a => `
+      <div class="list-item">
+        <strong>${a.bank}</strong> — <span class="badge">${a.wilaya}</span>
+        <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">📍 ${a.location}</p>
+        <a class="ext-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.bank + ' ' + a.location + ' ' + a.wilaya)}" target="_blank" rel="noopener noreferrer">فتح الموقع في الخرائط ↗</a>
+      </div>
+    `).join('');
+  }
+
+  // قسم النقل: Yassir & inDrive
+  function calcRidePrice() {
+    const km = parseFloat(document.getElementById('rideKm').value) || 0;
+    const type = document.getElementById('rideType').value;
+    let base = 150, perKm = 40;
+    if (type === 'delivery') { base = 200; perKm = 35; }
+    if (type === 'intercity') { base = 300; perKm = 18; }
+    const min = Math.round((base + km * perKm) / 50) * 50;
+    const max = min + 150;
+    document.getElementById('rideEstimate').textContent = `${min} دج — ${max} دج`;
+  }
+
+  function launchRideApp(app) {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    if (app === 'yassir') {
+      if (isAndroid) {
+        window.location.href = 'intent://#Intent;package=com.yassir.driver;scheme=yassir;S.browser_fallback_url=https%3A%2F%2Fyassir.com;end';
+      } else {
+        window.open('https://yassir.com', '_blank', 'noopener,noreferrer');
+      }
+    } else if (app === 'indrive') {
+      if (isAndroid) {
+        window.location.href = 'intent://#Intent;package=sinet.startup.inDriver;scheme=indriver;S.browser_fallback_url=https%3A%2F%2Findrive.com;end';
+      } else {
+        window.open('https://indrive.com', '_blank', 'noopener,noreferrer');
+      }
+    }
+  }
+
+  function openMapsRoute() {
+    const from = encodeURIComponent(document.getElementById('rideFrom').value.trim() || 'وهران');
+    const to = encodeURIComponent(document.getElementById('rideTo').value.trim() || 'مطار وهران');
+    window.open(`https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${to}`, '_blank', 'noopener,noreferrer');
+  }
+
+  function saveFavoriteRoute() {
+    const from = document.getElementById('rideFrom').value.trim();
+    const to = document.getElementById('rideTo').value.trim();
+    if (!from || !to) return;
+    const routes = JSON.parse(localStorage.getItem('muqawil_routes') || '[]');
+    routes.unshift({ from, to });
+    localStorage.setItem('muqawil_routes', JSON.stringify(routes));
+    renderSavedRoutes();
+  }
+
+  function renderSavedRoutes() {
+    const routes = JSON.parse(localStorage.getItem('muqawil_routes') || '[]');
+    document.getElementById('savedRoutesList').innerHTML = routes.length ? routes.map(r => `
+      <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:0.85rem;">📍 ${r.from} ⬅️ ${r.to}</span>
+        <button class="tab-btn" style="width:auto; padding:4px 10px;" onclick="document.getElementById('rideFrom').value=${JSON.stringify(r.from)}; document.getElementById('rideTo').value=${JSON.stringify(r.to)};">اختيار</button>
+      </div>
+    `).join('') : '<p style="color:var(--muted); font-size:0.85rem;">لم تقم بحفظ أي مسارات بعد.</p>';
+  }
+
   function openSafeFlight(url) {
     window.open(url, '_blank', 'noopener,noreferrer');
   }
@@ -354,7 +578,7 @@
       <div class="list-item">
         <strong>${h.name}</strong> <span class="badge">${h.stars}</span>
         <p style="color:var(--muted); font-size:0.85rem; margin:4px 0;">📍 ${h.area}</p>
-        <a class="ext-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.wilaya)}" target="_blank">عرض الموقع على الخريطة ↗</a>
+        <a class="ext-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.wilaya)}" target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة ↗</a>
       </div>
     `).join('');
   }
@@ -412,8 +636,12 @@
     `).join('');
   }
 
+  initWilayas();
+  renderCustomATMs();
   renderRates();
   calcFX();
+  calcRidePrice();
+  renderSavedRoutes();
   filterHotels();
   renderJobs();
   renderDrafts();
